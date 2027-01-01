@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ממני אליך בקליק</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: linear-gradient(135deg, #fff8eb 0%, #eef7ff 50%, #fdf2f8 100%);
+      min-height: 100vh;
+    }
+    .tag-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+  </style>
+</head>
+<body class="text-slate-800 py-8 px-4">
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2">ממני אליך בקליק</h1>
+      <p class="text-slate-600 text-base md:text-lg">כלי פשוט ומהיר למורים ולמחנכים לניסוח הערכות אישיות ל-Webtop</p>
+    </div>
+
+    <!-- Privacy & Human Review Notice -->
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6 shadow-sm text-sm text-amber-900 space-y-1">
+      <p><strong>פרטיות:</strong> אין להזין תעודת זהות או פרטים אישיים מזהים — <strong>שם פרטי בלבד, ללא שם משפחה</strong>.</p>
+      <p><strong>בדיקה אנושית:</strong> האפליקציה נעזרת ב-AI, לכן חשוב לעבור על הניסוח הסופי ולערוך אותו במידת הצורך לפני ההעתקה ל-Webtop.</p>
+    </div>
+
+    <!-- Card 1: Basic Info -->
+    <section class="bg-white/90 backdrop-blur rounded-2xl shadow-sm border border-slate-100 p-6 mb-5">
+      <h2 class="text-lg font-semibold text-slate-800 mb-4">1. פרטים בסיסיים</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">שם פרטי / כינוי (מומלץ, ללא שם משפחה)</label>
+          <input id="studentName" type="text" placeholder="לדוגמה: נועה" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">מגדר התלמיד/ה</label>
+          <select id="studentGender" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <option value="female">תלמידה (נקבה)</option>
+            <option value="male">תלמיד (זכר)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">מגדר המורה / המחנך</label>
+          <select id="teacherGender" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <option value="female">מחנכת (נקבה)</option>
+            <option value="male">מחנך (זכר)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">שכבת גיל</label>
+          <select id="ageGroup" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <option value="middle">חטיבת ביניים</option>
+            <option value="high">תיכון</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card 2: Learning & Subject -->
+    <section class="bg-white/90 backdrop-blur rounded-2xl shadow-sm border border-slate-100 p-6 mb-5">
+      <h2 class="text-lg font-semibold text-slate-800 mb-3">2. איך הלמידה וההתקדמות בתקופה האחרונה?</h2>
+      <div class="mb-3">
+        <label class="block text-sm font-medium text-slate-700 mb-1">שם מקצוע מסוים (אופציונלי)</label>
+        <input id="subjectName" type="text" placeholder="לדוגמה: לשון / מתמטיקה" class="w-full md:w-1/2 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+      </div>
+      <div class="flex flex-wrap gap-2 mb-3" data-group="learning">
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">מגלה רצינות והתמדה</button>
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">חל שיפור משמעותי</button>
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">משקיע/ה ומגיע/ה מוכן/ה</button>
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">יש פוטנציאל לא ממומש</button>
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">נדרשת עקביות רבה יותר</button>
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">משתתף/ת באופן פעיל בשיעור</button>
+      </div>
+      <div class="flex items-start gap-2">
+        <textarea id="learningNotes" rows="2" placeholder="אפשר להקליד או ללחוץ על 'הקלט' כדי לתאר את הלמידה והיחס למקצוע..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+        <button type="button" onclick="toggleVoice('learningNotes', this)" class="shrink-0 bg-blue-50 text-blue-700 border border-blue-200 rounded-xl px-3 py-2 text-xs font-medium hover:bg-blue-100">🎙️ הקלט</button>
+      </div>
+    </section>
+
+    <!-- Card 3: Attendance, Discipline & Phone -->
+    <section class="bg-white/90 backdrop-blur rounded-2xl shadow-sm border border-slate-100 p-6 mb-5">
+      <h2 class="text-lg font-semibold text-slate-800 mb-3">3. נוכחות, היעדרויות, משמעת ושימוש בנייד</h2>
+      <div class="flex flex-wrap gap-2 mb-3" data-group="conduct">
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">נוכחות סדירה ומדויקת</button>
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">היעדרויות/איחורים מרובים</button>
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">יחס מכבד לצוות ולחברים</button>
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">השימוש בנייד מסיח את הדעת</button>
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">נדרש ריכוז ושמירה על שקט</button>
+        <button type="button" class="tag-btn text-xs border border-slate-300 rounded-full px-3 py-1.5 hover:bg-slate-50">מעורב/ת חברתית ותורם/ת לכיתה</button>
+      </div>
+      <div class="flex items-start gap-2">
+        <textarea id="conductNotes" rows="2" placeholder="הערות נוספות על נוכחות, משמעת, שימוש בנייד או התנהלות חברתית..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+        <button type="button" onclick="toggleVoice('conductNotes', this)" class="shrink-0 bg-blue-50 text-blue-700 border border-blue-200 rounded-xl px-3 py-2 text-xs font-medium hover:bg-blue-100">🎙️ הקלט</button>
+      </div>
+    </section>
+
+    <!-- Card 4: Goal, Tone & Signature -->
+    <section class="bg-white/90 backdrop-blur rounded-2xl shadow-sm border border-slate-100 p-6 mb-6">
+      <h2 class="text-lg font-semibold text-slate-800 mb-3">4. יעד, טון וחתימה למחצית החדשה</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">טון רצוי</label>
+          <select id="toneSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <option value="מעודד ומחבק">מעודד ומחבק</option>
+            <option value="מאוזן ומקצועי">מאוזן ומקצועי</option>
+            <option value="תקיף-בונה">תקיף-בונה</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 pt-6">
+          <input id="includeSignature" type="checkbox" checked class="w-4 h-4 accent-blue-600" />
+          <label for="includeSignature" class="text-sm font-medium text-slate-700">הוסף חתימה אישית בסוף לקראת מחצית חדשה</label>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="block text-sm font-medium text-slate-700 mb-1">חתימה אישית (ניתנת לעריכה)</label>
+        <input id="signatureText" type="text" value="מאחלת לך הצלחה רבה ודרך פורייה במחצית החדשה!" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+      </div>
+      <div class="flex items-start gap-2">
+        <textarea id="goalNotes" rows="2" placeholder="יעד אישי או מילה טובה להמשך..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+        <button type="button" onclick="toggleVoice('goalNotes', this)" class="shrink-0 bg-blue-50 text-blue-700 border border-blue-200 rounded-xl px-3 py-2 text-xs font-medium hover:bg-blue-100">🎙️ הקלט</button>
+      </div>
+    </section>
+
+    <!-- Generate Button -->
+    <div class="text-center mb-6">
+      <button type="button" onclick="generateEvaluation()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-2xl shadow-md transition">
+        צור "ממני אליך" מוכן ל-Webtop
+      </button>
+    </div>
+
+    <!-- Output Area -->
+    <section id="outputSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-semibold text-slate-800">התוצאה (ניתנת לעריכה)</h3>
+        <span id="charCount" class="text-sm font-medium text-emerald-700">0 / 450 תווים</span>
+      </div>
+      <div class="w-full bg-slate-100 rounded-full h-2 mb-3 overflow-hidden">
+        <div id="charBar" class="bg-emerald-500 h-2 transition-all" style="width: 0%;"></div>
+      </div>
+      <textarea id="resultText" rows="4" oninput="updateCharCount()" placeholder="כאן תופיע ההערכה המוכנה להעתקה..." class="w-full rounded-xl border border-slate-300 p-3 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+      <p id="charWarning" class="hidden text-xs text-red-600 font-medium mt-1">חורג ממגבלת 450 התווים ל-Webtop — מומלץ לקצר מעט.</p>
+
+      <div class="flex flex-wrap items-center gap-3 mt-4">
+        <button type="button" onclick="copyResult()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-5 py-2 rounded-xl text-sm transition">העתק ל-Webtop</button>
+        <span id="copyConfirm" class="hidden text-sm text-emerald-700 font-medium">הועתק בהצלחה!</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const selectedTags = { learning: new Set(), conduct: new Set() };
+
+    document.querySelectorAll('[data-group]').forEach(group => {
+      const groupName = group.getAttribute('data-group');
+      group.querySelectorAll('.tag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('active');
+          const txt = btn.textContent.trim();
+          if (selectedTags[groupName].has(txt)) {
+            selectedTags[groupName].delete(txt);
+          } else {
+            selectedTags[groupName].add(txt);
+          }
+        });
+      });
+    });
+
+    document.getElementById('teacherGender').addEventListener('change', (e) => {
+      const sig = document.getElementById('signatureText');
+      if (e.target.value === 'male') {
+        sig.value = 'מאחל לך הצלחה רבה ודרך פורייה במחצית החדשה!';
+      } else {
+        sig.value = 'מאחלת לך הצלחה רבה ודרך פורייה במחצית החדשה!';
+      }
+    });
+
+    function updateCharCount() {
+      const text = document.getElementById('resultText').value;
+      const len = text.length;
+      const countEl = document.getElementById('charCount');
+      const barEl = document.getElementById('charBar');
+      const warnEl = document.getElementById('charWarning');
+      countEl.textContent = `${len} / 450 תווים`;
+      const pct = Math.min((len / 450) * 100, 100);
+      barEl.style.width = `${pct}%`;
+
+      if (len > 450) {
+        countEl.className = 'text-sm font-medium text-red-600';
+        barEl.className = 'bg-red-500 h-2 transition-all';
+        warnEl.classList.remove('hidden');
+      } else {
+        countEl.className = 'text-sm font-medium text-emerald-700';
+        barEl.className = 'bg-emerald-500 h-2 transition-all';
+        warnEl.classList.add('hidden');
+      }
+    }
+
+    let recognition = null;
+    function toggleVoice(targetId, btn) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert('הדפדפן שלך לא תומך בהקלטה קולית. נסי לפתוח ב-Chrome.');
+        return;
+      }
+      if (recognition) {
+        recognition.stop();
+        recognition = null;
+        btn.textContent = '🎙️ הקלט';
+        btn.classList.remove('bg-red-100', 'text-red-700', 'border-red-300');
+        return;
+      }
+      recognition = new SpeechRecognition();
+      recognition.lang = 'he-IL';
+      recognition.interimResults = false;
+      recognition.onstart = () => {
+        btn.textContent = '⏹️ מקליט... לחץ לעצירה';
+        btn.classList.add('bg-red-100', 'text-red-700', 'border-red-300');
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        const field = document.getElementById(targetId);
+        field.value = field.value ? `${field.value} ${transcript}` : transcript;
+      };
+      recognition.onerror = () => {
+        alert('לא התקבלה הרשאת מיקרופון או שאירעה שגיאה בהקלטה.');
+      };
+      recognition.onend = () => {
+        btn.textContent = '🎙️ הקלט';
+        btn.classList.remove('bg-red-100', 'text-red-700', 'border-red-300');
+        recognition = null;
+      };
+      recognition.start();
+    }
+
+    function generateEvaluation() {
+      const name = document.getElementById('studentName').value.trim();
+      const sGender = document.getElementById('studentGender').value;
+      const tGender = document.getElementById('teacherGender').value;
+      const subject = document.getElementById('subjectName').value.trim();
+      const learning = [...selectedTags.learning, document.getElementById('learningNotes').value.trim()].filter(Boolean).join(', ');
+      const conduct = [...selectedTags.conduct, document.getElementById('conductNotes').value.trim()].filter(Boolean).join(', ');
+      const goal = document.getElementById('goalNotes').value.trim();
+      const includeSig = document.getElementById('includeSignature').checked;
+      const sig = document.getElementById('signatureText').value.trim();
+
+      const dear = sGender === 'female' ? 'יקרה' : 'יקר';
+      const opener = name ? `${name} ${dear}, ` : '';
+      const seeVerb = tGender === 'female' ? 'אני רואה' : 'אני רואה';
+      const subjectPart = subject ? `במקצוע ${subject} ` : '';
+
+      const parts = [];
+      if (learning) parts.push(`${seeVerb} ${subjectPart}${learning}.`);
+      if (conduct) parts.push(`בהתנהלותך בכיתה בולט כי ${conduct}.`);
+      if (goal) parts.push(`להמשך אני ממליצ${tGender === 'female' ? 'ה' : ''} להתמקד ב${goal}.`);
+      if (includeSig && sig) parts.push(sig);
+
+      let finalText = (opener + parts.join(' ')).trim();
+      if (!finalText) {
+        finalText = opener + 'לאורך המחצית בלטה נוכחותך החיובית בכיתה. ' + (includeSig && sig ? sig : '');
+      }
+      document.getElementById('resultText').value = finalText;
+      updateCharCount();
+    }
+
+    function copyResult() {
+      const text = document.getElementById('resultText').value;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const conf = document.getElementById('copyConfirm');
+        conf.classList.remove('hidden');
+        setTimeout(() => conf.classList.add('hidden'), 2500);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מחשבון התנהגות בקליק</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fefce8 50%, #fdf2f8 100%);
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="text-slate-800 py-8 px-4">
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2">מחשבון התנהגות בקליק</h1>
+      <p class="text-slate-600 text-base">הערכת התנהגות נטו (ללא מרכיבי תלמידות) — ציון מדויק בין 50 ל-100</p>
+    </div>
+
+    <!-- Notice -->
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6 text-sm text-amber-900">
+      <strong>לתשומת לב:</strong> הכלי מסייע לחישוב וניסוח בלבד ואינו מחליף שיקול דעת חינוכי אנושי. אין להזין פרטים אישיים מזהים.
+    </div>
+
+    <!-- Criteria Form -->
+    <form id="behaviorForm" class="space-y-4 mb-6">
+      <!-- Criterion 1 -->
+      <div class="bg-white/90 rounded-2xl shadow-sm border border-slate-100 p-5">
+        <h2 class="font-semibold text-slate-800 mb-3">1. כבוד ותקשורת מול הצוות</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c1" value="10" checked class="accent-blue-600" /> מכבד/ת באופן קבוע ומקבל/ת גבולות (10)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c1" value="7" class="accent-blue-600" /> לרוב מכבד/ת, לעיתים נדרשת תזכורת (7)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c1" value="4" class="accent-blue-600" /> מתווכח/ת לעיתים ומקשה על גבולות (4)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c1" value="0" class="accent-blue-600" /> חוסר כבוד או התנגדות חוזרת לצוות (0)</label>
+        </div>
+      </div>
+
+      <!-- Criterion 2 -->
+      <div class="bg-white/90 rounded-2xl shadow-sm border border-slate-100 p-5">
+        <h2 class="font-semibold text-slate-800 mb-3">2. כבוד הדדי ואקלים חברתי</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c2" value="10" checked class="accent-blue-600" /> תורם/ת לאווירה טובה וסובלנית (10)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c2" value="7" class="accent-blue-600" /> יחס תקין ומכבד ברוב הזמן (7)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c2" value="4" class="accent-blue-600" /> מעורב/ת לעיתים בחיכוכים חברתיים (4)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c2" value="0" class="accent-blue-600" /> פגיעה מילולית/פיזית או הצקות (0)</label>
+        </div>
+      </div>
+
+      <!-- Criterion 3 -->
+      <div class="bg-white/90 rounded-2xl shadow-sm border border-slate-100 p-5">
+        <h2 class="font-semibold text-slate-800 mb-3">3. משמעת וניהול עצמי בזמן שיעור</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c3" value="10" checked class="accent-blue-600" /> שומר/ת על שקט, סדר וללא שימוש בנייד (10)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c3" value="7" class="accent-blue-600" /> הערות בודדות בלבד / נייד לעיתים רחוקות (7)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c3" value="4" class="accent-blue-600" /> הפרעות חוזרות או שימוש מסיח בנייד (4)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c3" value="0" class="accent-blue-600" /> מפריע/ה באופן עקבי למהלך השיעור (0)</label>
+        </div>
+      </div>
+
+      <!-- Criterion 4 -->
+      <div class="bg-white/90 rounded-2xl shadow-sm border border-slate-100 p-5">
+        <h2 class="font-semibold text-slate-800 mb-3">4. נוכחות, עמידה בזמנים וכללי מסגרת</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c4" value="10" checked class="accent-blue-600" /> הגעה בזמן ועמידה מלאה בכללים (10)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c4" value="7" class="accent-blue-600" /> איחורים/היעדרויות בודדות (7)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c4" value="4" class="accent-blue-600" /> איחורים חוזרים או היעדרויות ללא הצדקה (4)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c4" value="0" class="accent-blue-600" /> היעדרויות מרובות ואי-עמידה בכללי המסגרת (0)</label>
+        </div>
+      </div>
+
+      <!-- Criterion 5 -->
+      <div class="bg-white/90 rounded-2xl shadow-sm border border-slate-100 p-5">
+        <h2 class="font-semibold text-slate-800 mb-3">5. שמירה על רכוש וסביבה</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c5" value="10" checked class="accent-blue-600" /> שומר/ת על ציוד הכיתה וניקיונה (10)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c5" value="7" class="accent-blue-600" /> לרוב שומר/ת על סביבת הלמידה (7)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c5" value="4" class="accent-blue-600" /> חוסר הקפדה על סדר/ניקיון לעיתים (4)</label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="c5" value="0" class="accent-blue-600" /> פגיעה בציוד או חוסר כבוד לסביבה (0)</label>
+        </div>
+      </div>
+    </form>
+
+    <!-- Result Panel -->
+    <section class="bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <div>
+          <p class="text-sm text-slate-500">ציון התנהגות מומלץ</p>
+          <p id="scoreDisplay" class="text-5xl font-bold text-blue-700">100</p>
+        </div>
+        <div id="scoreLabel" class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-4 py-2 rounded-xl font-semibold text-sm">התנהגות מצוינת וראויה לשבח</div>
+      </div>
+
+      <div class="w-full bg-slate-100 rounded-full h-3 mb-4 overflow-hidden">
+        <div id="scoreBar" class="bg-emerald-500 h-3 transition-all" style="width: 100%;"></div>
+      </div>
+
+      <label class="block text-sm font-medium text-slate-700 mb-1">נימוק מוצע ל-Webtop (ניתן לעריכה):</label>
+      <textarea id="reasonText" rows="3" class="w-full rounded-xl border border-slate-300 p-3 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+
+      <div class="flex flex-wrap items-center gap-3 mt-4">
+        <button type="button" onclick="copyBehavior()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-5 py-2 rounded-xl text-sm transition">העתק נימוק וציון ל-Webtop</button>
+        <button type="button" onclick="resetForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-4 py-2 rounded-xl text-sm transition">איפוס טופס</button>
+        <span id="copyConfirm" class="hidden text-sm text-emerald-700 font-medium">הועתק בהצלחה!</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function calculate() {
+      const form = document.getElementById('behaviorForm');
+      let sum = 50;
+      for (let i = 1; i <= 5; i++) {
+        const val = Number(form.querySelector(`input[name="c${i}"]:checked`).value);
+        sum += val;
+      }
+
+      document.getElementById('scoreDisplay').textContent = sum;
+      const pct = ((sum - 50) / 50) * 100;
+      const bar = document.getElementById('scoreBar');
+      bar.style.width = `${pct}%`;
+
+      const labelEl = document.getElementById('scoreLabel');
+      let reason = '';
+      if (sum >= 90) {
+        labelEl.textContent = 'התנהגות מצוינת וראויה לשבח';
+        labelEl.className = 'bg-emerald-50 text-emerald-800 border border-emerald-200 px-4 py-2 rounded-xl font-semibold text-sm';
+        bar.className = 'bg-emerald-500 h-3 transition-all';
+        reason = 'התנהגותך ראויה לציון! ניכר כבוד הדדי מול הצוות והחברים, עמידה עקבית בכללי המסגרת ותרומה חיובית לאקלים הכיתתי.';
+      } else if (sum >= 75) {
+        labelEl.textContent = 'התנהגות טובה וחיובית';
+        labelEl.className = 'bg-blue-50 text-blue-800 border border-blue-200 px-4 py-2 rounded-xl font-semibold text-sm';
+        bar.className = 'bg-blue-500 h-3 transition-all';
+        reason = 'התנהגותך טובה ברוב הזמן ומכבדת את הסביבה ואת הצוות. מומלץ לשמור על עקביות ולהקפיד על הנקודות שדורשות חיזוק קל.';
+      } else if (sum >= 65) {
+        labelEl.textContent = 'התנהגות הדורשת שיפור וליווי';
+        labelEl.className = 'bg-amber-50 text-amber-800 border border-amber-200 px-4 py-2 rounded-xl font-semibold text-sm';
+        bar.className = 'bg-amber-500 h-3 transition-all';
+        reason = 'ניכרים קשיים חוזרים בחלק מכללי המסגרת והמשמעת. חשוב לקחת אחריות אישית ולשפר את העמידה בגבולות ובהתנהלות הכיתתית.';
+      } else {
+        labelEl.textContent = 'התנהגות טעונה שיפור משמעותי';
+        labelEl.className = 'bg-red-50 text-red-800 border border-red-200 px-4 py-2 rounded-xl font-semibold text-sm';
+        bar.className = 'bg-red-500 h-3 transition-all';
+        reason = 'קיים צורך בשיפור משמעותי ומידי בהתנהגות ובשמירה על כללי בית הספר וכבוד הדדי מול הצוות והתלמידים.';
+      }
+      document.getElementById('reasonText').value = reason;
+    }
+
+    document.getElementById('behaviorForm').addEventListener('change', calculate);
+
+    function resetForm() {
+      document.getElementById('behaviorForm').reset();
+      calculate();
+    }
+
+    function copyBehavior() {
+      const score = document.getElementById('scoreDisplay').textContent;
+      const reason = document.getElementById('reasonText').value;
+      const text = `ציון התנהגות: ${score}\n${reason}`;
+      navigator.clipboard.writeText(text).then(() => {
+        const conf = document.getElementById('copyConfirm');
+        conf.classList.remove('hidden');
+        setTimeout(() => conf.classList.add('hidden'), 2500);
+      });
+    }
+
+    calculate();
+  </script>
+</body>
+</html>
